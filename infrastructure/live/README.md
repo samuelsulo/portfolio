@@ -12,7 +12,7 @@ hierarchy below.
 ```
 live/
 ├── root.hcl                             # shared provider + backend config, included by every stack
-└── <account name>/                      # workload-prod, sandbox
+└── <account name>/                      # production, sandbox
     ├── account.hcl                      # aws_account_id, aws_profile, account_name
     ├── _global/                         # account-wide services (budgets, route53, ...)
     │   ├── region.hcl                   # fixed to us-east-1
@@ -32,7 +32,7 @@ picks the closest `region.hcl`, so `root.hcl` needs no special case and
 the state key gets its own `_global` segment.
 
 Each account of the landing zone has its own top-level folder, named after the
-account (`workload-prod`, `sandbox`), and `account.hcl` defines it. The IDs of
+account (`production`, `sandbox`), and `account.hcl` defines it. The IDs of
 the accounts are not in the repository, which is public: `account.hcl` reads them
 from the environment (see [`../README.md`](../README.md#prerequisites)). `account.hcl` and `region.hcl` each declare a single
 `locals` block; `root.hcl` reads both via `find_in_parent_folders()`

@@ -8,7 +8,7 @@ terraform {
 }
 
 # The Route 53 records are created through an `aws.dns` alias provider, because
-# the hosted zone is in the network-hub account of the organization. It assumes
+# the hosted zone is in the network account of the organization. It assumes
 # the role `awslz-dns-<account name>` that account gives to the one this project
 # is deployed from (see ADR 0009 of the landing zone).
 generate "provider_dns" {

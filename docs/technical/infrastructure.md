@@ -31,7 +31,7 @@ The `website` stack, instantiated in each account, wires two units:
 
 ## Accounts
 
-`workload-prod` is the live site. `sandbox` is a defined but not applied copy under
+`production` is the live site. `sandbox` is a defined but not applied copy under
 `sbx.samuelsulo.it`, in the `sandbox` account of the organization. See
 [`infrastructure/README.md`](../../infrastructure/README.md#accounts).
 

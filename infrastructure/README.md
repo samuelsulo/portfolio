@@ -15,7 +15,7 @@ infrastructure/
 │   └── stacks/           # website: the two units wired together
 ├── live/                 # where it is deployed: one folder per AWS account
 │   ├── root.hcl          # provider, state backend and tags
-│   ├── workload-prod/    # the live website
+│   ├── production/       # the live website
 │   └── sandbox/          # a disposable copy
 ├── scripts/              # helpers behind the mise tasks (catalog vendoring, lint)
 ├── mise.toml             # pinned tool versions and tasks
@@ -30,7 +30,7 @@ See each folder's README for details: [`catalog/`](./catalog), [`live/`](./live)
 Each account of the landing zone has a top-level folder under [`live/`](./live).
 Two exist in this project:
 
-- **workload-prod**: the live website, `samuelsulo.it`.
+- **production**: the live website, `samuelsulo.it`.
 - **sandbox**: a disposable copy of the same stack under `sbx.samuelsulo.it`,
   to try changes before they reach production. It runs in the `sandbox` account
   of the organization. It is defined but not applied: run `plan` and `apply` from
@@ -40,9 +40,9 @@ Two exist in this project:
 
 - The IDs of the AWS accounts are not kept in the repository, which is public.
   `live/*/account.hcl` and `live/root.hcl` read them from the environment:
-  `PORTFOLIO_WORKLOAD_PROD_AWS_ACCOUNT_ID`, `PORTFOLIO_SANDBOX_AWS_ACCOUNT_ID`,
+  `PORTFOLIO_PRODUCTION_AWS_ACCOUNT_ID`, `PORTFOLIO_SANDBOX_AWS_ACCOUNT_ID`,
   `PORTFOLIO_STATE_AWS_ACCOUNT_ID` (devops, where the state is) and
-  `PORTFOLIO_DNS_AWS_ACCOUNT_ID` (network-hub, where the hosted zone is). Set them
+  `PORTFOLIO_DNS_AWS_ACCOUNT_ID` (network, where the hosted zone is). Set them
   in `infrastructure/mise.local.toml` (git-ignored; copy
   [`mise.local.example.toml`](./mise.local.example.toml) and run `mise trust`).
   Terragrunt fails with a clear error while one is unset.
@@ -62,7 +62,7 @@ runs on commit through `lefthook` and on every pull request in CI.
 ## Quickstart
 
 ```
-cd live/<account>/<region>      # e.g. live/workload-prod/eu-south-1
+cd live/<account>/<region>      # e.g. live/production/eu-south-1
 terragrunt stack run plan       # saves the plan under .plans/
 terragrunt stack run apply      # applies only the saved plan
 ```
