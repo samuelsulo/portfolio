@@ -10,7 +10,7 @@ Resource names derive from `name_prefix` in
 certificate required by CloudFront.
 
 The unit also generates an `aws.dns` alias provider, used only for the Route 53
-records: the hosted zone is in the network-hub account of the organization, so
+records: the hosted zone is in the network account of the organization, so
 the provider assumes the role `awslz-dns-<account name>` of that account, which
 the landing zone gives to the account the project is deployed to.
 

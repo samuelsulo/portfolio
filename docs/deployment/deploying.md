@@ -13,14 +13,14 @@ different release rules:
 
 - Tools installed with `mise` (`mise install`), see the root [README](../../README.md).
 - AWS credentials for the production account in the terminal (`AWS_PROFILE`, or the profile
-  named in `infrastructure/live/workload-prod/account.hcl`).
+  named in `infrastructure/live/production/account.hcl`).
 - For infrastructure only: the `PORTFOLIO_*_AWS_ACCOUNT_ID` variables in
   `infrastructure/mise.local.toml` (git-ignored), see `infrastructure/README.md`.
 
 ## Infrastructure
 
 ```
-cd infrastructure/live/workload-prod/eu-south-1
+cd infrastructure/live/production/eu-south-1
 terragrunt stack run plan
 terragrunt stack run apply
 ```
