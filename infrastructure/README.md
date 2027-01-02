@@ -49,8 +49,8 @@ Two exist in this project:
 - [`mise`](https://mise.jdx.dev), which installs the pinned `opentofu` and
   `terragrunt` versions (`mise install`).
 - AWS CLI profile of the target account, named in that account's `account.hcl`
-  (`awslz-<account name>`, from IAM Identity Center: `aws sso login --sso-session
-  awslz`). Terragrunt itself never assumes a role for the provider.
+  (`<account name>`, from IAM Identity Center: `aws sso login --sso-session
+  samuelsulo`). Terragrunt itself never assumes a role for the provider.
 - The state bucket is the one of the organization, in the devops account of the
   landing zone: nothing to create (see [`live/`](./live#state-bucket)).
 
